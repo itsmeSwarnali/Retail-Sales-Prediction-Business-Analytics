@@ -1,11 +1,11 @@
-# Retail-Sales-Forecasting
-End-to-end retail forsacting using Machine Learning, EDA and Business Insights on the Rossmann Store Sales dataset.
+# Retail-Sales-Prediction
+End-to-end retail prediction using Machine Learning, EDA and Business Insights on the Rossmann Store Sales dataset.
 
-# Retail Sales Forecasting
+# Retail Sales Prediction
 
 ## Project Overview
 
-Retail sales forecasting is critical for inventory planning, workforce allocation, promotional strategy, and revenue optimization. This project analyzes historical sales data from Rossmann stores to identify the key drivers of sales and forecast future store revenue using machine learning models.
+Retail sales prediction is critical for inventory planning, workforce allocation, promotional strategy, and revenue optimization. This project analyzes historical sales data from Rossmann stores to identify the key drivers of sales and forecast future store revenue using machine learning models.
 
 The project combines business analysis, exploratory data analysis (EDA), feature engineering, and predictive modeling to support data-driven decision-making.
 
@@ -298,7 +298,7 @@ Evaluate expanding Assortment B to additional stores.
 
 ### Revenue Growth
 
-Use forecasting outputs to support inventory planning, workforce allocation, and promotional decision-making.
+Use prediction outputs to support inventory planning, workforce allocation, and promotional decision-making.
 
 ---
 
@@ -318,7 +318,7 @@ Use forecasting outputs to support inventory planning, workforce allocation, and
 
 - Hyperparameter tuning
 - Time-series cross validation
-- Advanced forecasting techniques
+- Advanced prediction techniques
 - Deployment using FastAPI and Docker
 - Interactive dashboard development using Power BI
 
