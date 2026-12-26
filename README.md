@@ -1,7 +1,7 @@
-# Retail-Sales-Prediction
+# Retail Sales Prediction & Business Analytics
 End-to-end retail prediction using Machine Learning, EDA and Business Insights on the Rossmann Store Sales dataset.
 
-# Retail Sales Prediction
+# Retail Sales Prediction & Business Analytics
 
 ## Project Overview
 
