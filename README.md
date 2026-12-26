@@ -9,6 +9,8 @@ Retail sales prediction is critical for inventory planning, workforce allocation
 
 The project combines business analysis, exploratory data analysis (EDA), feature engineering, and predictive modeling to support data-driven decision-making.
 
+An interactive dashboard development using Power BI.
+
 ---
 
 ## Business Problem
@@ -320,7 +322,6 @@ Use prediction outputs to support inventory planning, workforce allocation, and 
 - Time-series cross validation
 - Advanced prediction techniques
 - Deployment using FastAPI and Docker
-- Interactive dashboard development using Power BI
 
 ---
 
