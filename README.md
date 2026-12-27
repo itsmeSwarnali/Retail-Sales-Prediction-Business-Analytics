@@ -1,333 +1,267 @@
-# Retail Sales Prediction & Business Analytics
-End-to-end retail prediction using Machine Learning, EDA and Business Insights on the Rossmann Store Sales dataset.
+# Retail Sales Forecasting & Business Analytics
 
-# Retail Sales Prediction & Business Analytics
+An end-to-end Data Science project integrating PostgreSQL, Python, Machine Learning, and Power BI to forecast retail sales and generate actionable business insights.
 
 ## Project Overview
 
-Retail sales prediction is critical for inventory planning, workforce allocation, promotional strategy, and revenue optimization. This project analyzes historical sales data from Rossmann stores to identify the key drivers of sales and forecast future store revenue using machine learning models.
+This project analyzes over 1 million historical sales records across 1,115 Rossmann retail stores to understand sales patterns, evaluate promotional strategies, and predict future daily sales.
 
-The project combines business analysis, exploratory data analysis (EDA), feature engineering, and predictive modeling to support data-driven decision-making.
+## Business Objectives
 
-An interactive dashboard development using Power BI.
+- Identify key factors associated with retail sales.
+- Analyze promotional performance, seasonality, and store characteristics.
+- Develop machine learning models for daily sales forecasting.
+- Support inventory, staffing, and promotional planning through data-driven insights.
 
----
+## Tech Stack
 
-## Business Problem
-
-Retail businesses need accurate sales forecasts to:
-
-- Optimize inventory management
-- Improve staffing decisions
-- Plan promotional campaigns
-- Increase revenue and profitability
-- Understand factors influencing store performance
-
-This project aims to answer:
-
-- What factors drive sales?
-- Do promotions increase revenue?
-- How do holidays affect sales?
-- Which store types perform best?
-- Can future sales be accurately predicted?
-
----
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Database | PostgreSQL, SQLAlchemy |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn, XGBoost |
+| Business Intelligence | Power BI, DAX |
+| Development | Jupyter Notebook, Git, GitHub |
 
 ## Dataset
 
-**Rossmann Store Sales Dataset**
+The project uses the [Rossmann Store Sales dataset](https://www.kaggle.com/competitions/rossmann-store-sales/data).
 
-Source:
+- Historical sales records: 1,017,209
+- Number of stores: 1,115
+- Historical period: January 2013 – July 2015
+- External test records: 41,088
 
-https://www.kaggle.com/competitions/rossmann-store-sales
+The dataset includes sales, promotions, store characteristics, assortment strategies, competition information, and holiday indicators.
 
-### Files Used
+Raw datasets are excluded from this repository and can be downloaded from Kaggle.
 
-- train.csv
-- store.csv
+## Project Architecture
 
-### Dataset Size
+```text
+Raw CSV Data
+     |
+     +---- Exploratory Data Analysis
+     |          |
+     |     Business Insights
+     |
+     +---- PostgreSQL Database
+                |
+          SQL Data Validation
+                |
+          SQL Business Analysis
+                |
+          Data Retrieval & JOIN
+                |
+          Preprocessing
+                |
+          Feature Engineering
+                |
+          Chronological Split
+                |
+          Model Training & Evaluation
+                |
+          Sales Predictions
 
-| Dataset | Rows | Columns |
-|----------|---------|---------|
-| Train | 1,017,209 | 9 |
-| Store | 1,115 | 10 |
+Power BI Dashboard
+     |
+Business KPIs & Decision Support
+```
 
-After merging:
+## PostgreSQL Integration
 
-| Dataset | Rows | Columns |
-|----------|---------|---------|
-| Final Dataset | 1,017,209 | 18 |
+A relational database was implemented to manage historical sales and store metadata.
 
----
+### Database Tables
 
-## Data Cleaning
+| Table | Description | Records |
+|---|---|---:|
+| stores | Store characteristics and metadata | 1,115 |
+| sales | Historical daily sales observations | 1,017,209 |
 
-### Missing Values
+The database uses primary keys and a composite key to maintain data integrity.
 
-The following columns contained missing values:
+SQL operations include:
 
-| Feature | Missing Values |
-|----------|---------|
-| PromoInterval | 508,031 |
-| Promo2SinceYear | 508,031 |
-| Promo2SinceWeek | 508,031 |
-| CompetitionOpenSinceYear | 323,348 |
-| CompetitionOpenSinceMonth | 323,348 |
-| CompetitionDistance | 2,642 |
-
-Observations:
-
-- Missing Promo2-related values correspond to stores not participating in the Promo2 program.
-- Missing competition-related information indicates unavailable competitor data for some stores.
-
----
+- Table creation and data ingestion
+- Data quality validation
+- Duplicate detection
+- JOIN operations
+- Aggregations and subqueries
+- Common Table Expressions (CTEs)
+- Window functions
+- Business KPI calculations
 
 ## Exploratory Data Analysis
 
-### Sales Distribution
+The analysis investigates:
 
-Sales are positively skewed, with most stores generating moderate daily revenue and a smaller number of high-revenue days.
+- Sales distribution
+- Promotional performance
+- Store type and assortment performance
+- Monthly and yearly sales trends
+- Holiday and weekday sales patterns
+- High-performing and low-performing stores
 
-### Promotion Impact
+### Key Business Insights
 
-| Promo | Average Sales |
-|---------|---------|
-| No Promotion | 5,929 |
-| Promotion | 8,228 |
+- Promotional days were associated with approximately 38.8% higher average daily sales among open stores.
+- Store Type B recorded the highest average daily sales.
+- Assortment B recorded approximately 30.5% higher average daily sales than Assortment A.
+- December recorded the strongest average daily sales performance.
+- Store-specific characteristics, promotions, and calendar patterns were important predictive factors.
 
-**Key Finding**
+These findings represent observational associations rather than established causal relationships.
 
-Promotions increase average sales by approximately **39%**.
+## Machine Learning
 
----
+### Preprocessing and Feature Engineering
 
-### Store Type Analysis
+- Missing value handling
+- Categorical feature encoding
+- Calendar feature extraction
+- Feature selection
+- Open-store filtering
+- Consistent training and test transformations
 
-| Store Type | Average Sales |
-|------------|---------------|
-| B | 10,231 |
-| C | 6,933 |
-| A | 6,925 |
-| D | 6,822 |
+### Evaluation Strategy
 
-**Key Finding**
+A chronological train-test split was used instead of random sampling to simulate real-world forecasting conditions.
 
-Store Type B significantly outperforms all other store categories.
+| Dataset | Period |
+|---|---|
+| Training | January 2013 – January 29, 2015 |
+| Evaluation | January 30, 2015 – July 31, 2015 |
 
----
+Approximately 80% of observations were used for training and 20% for evaluation.
 
-### Assortment Analysis
+### Model Performance
 
-| Assortment | Average Sales |
-|------------|---------------|
-| B | 8,639 |
-| C | 7,301 |
-| A | 6,621 |
+| Model | R² | MAE |
+|---|---:|---:|
+| **Random Forest** | **0.8788** | **717.77** |
+| XGBoost | 0.6208 | 1,343.34 |
+| Decision Tree | 0.3636 | 1,747.94 |
+| Gradient Boosting | 0.3436 | 1,786.71 |
+| Linear Regression | 0.2118 | 1,966.74 |
 
-**Key Finding**
+Random Forest achieved the best performance among the evaluated models.
 
-Assortment B generates the highest average sales.
+- **R²:** 0.8788
+- **MAE:** 717.77
+- **RMSE:** 1,066.79
 
----
+These metrics were calculated on chronological holdout observations for open stores.
 
-### Monthly Sales Trend
+### Feature Importance
 
-| Month | Average Sales |
-|---------|---------|
-| December | 8,609 |
-| November | 7,189 |
-| May | 7,106 |
+Random Forest identified the following as influential predictive features:
 
-**Key Finding**
-
-December is the strongest sales month, likely driven by holiday shopping and year-end promotions.
-
----
-
-### Day of Week Analysis
-
-Highest sales days:
-
-- Sunday
-- Monday
-
-Lowest sales day:
-
-- Saturday
-
----
-
-### Holiday Impact
-
-State holidays produce significantly higher sales than regular days.
-
-School holidays also have a positive impact on revenue.
-
----
-
-## Feature Engineering
-
-The following features were created:
-
-- Year
+- Store ID
+- Promotional status
+- Day of the week
 - Month
+- Store type
 
-Additional categorical variables were encoded using One-Hot Encoding:
+Feature importance provides insight into model behavior but does not establish causal relationships.
 
-- StateHoliday
-- StoreType
-- Assortment
-- Promo
-- SchoolHoliday
-- Promo2
+## Power BI Dashboard
 
----
+An interactive business intelligence dashboard supports the exploration of:
 
-## Models Evaluated
+- Revenue and sales KPIs
+- Promotional performance
+- Store-level performance
+- Seasonal sales trends
+- Customer and sales patterns
 
-### Linear Regression
+The dashboard complements the machine learning pipeline by translating analytical findings into business-oriented visualizations.
 
-| Metric | Value |
-|---------|---------|
-| MAE | 2019.31 |
-| RMSE | 2766.86 |
-| R² | 0.206 |
+## Repository Structure
 
----
+```text
+Retail-Sales-Forecasting/
+|
+├── notebooks/
+│   ├── 01_database_setup.ipynb
+│   ├── 02_exploratory_data_analysis.ipynb
+│   └── 03_postgresql_model_building.ipynb
+|
+├── sql/
+│   ├── schema.sql
+│   ├── data_validation.sql
+│   └── business_analysis.sql
+|
+├── dashboard/
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-### Decision Tree Regressor
+## Installation and Setup
 
-| Metric | Value |
-|---------|---------|
-| MAE | 1773.87 |
-| RMSE | 2437.19 |
-| R² | 0.384 |
+### 1. Install dependencies
 
----
+```bash
+pip install -r requirements.txt
+```
 
-### Gradient Boosting Regressor
+### 2. Download the dataset
 
-| Metric | Value |
-|---------|---------|
-| MAE | 1819.86 |
-| RMSE | 2469.77 |
-| R² | 0.367 |
+Download the Rossmann Store Sales dataset from Kaggle and place the following files in the local dataset directory:
 
----
+```text
+datasets/
+├── train.csv
+├── store.csv
+└── test.csv
+```
 
-### XGBoost Regressor
+### 3. Configure PostgreSQL
 
-| Metric | Value |
-|---------|---------|
-| MAE | 1302.89 |
-| RMSE | 1812.86 |
-| R² | 0.659 |
+Install PostgreSQL and create the project database:
 
----
+```sql
+CREATE DATABASE rossmann_retail;
+```
 
-### Random Forest Regressor
+Connect to the database and execute `sql/schema.sql` to create the required tables.
 
-| Metric | Value |
-|---------|---------|
-| MAE | 740.34 |
-| RMSE | 1128.59 |
-| R² | 0.868 |
+The PostgreSQL password is requested at runtime using Python's getpass() and is not hardcoded in the notebooks.
 
----
+### 4. Run the project
 
-## Best Model
+Execute the notebooks in the following order:
 
-🏆 **Random Forest Regressor**
+1. Database setup and data ingestion
+2. Exploratory data analysis
+3. PostgreSQL-based model building and evaluation
 
-Performance:
-
-- MAE: 740.34
-- RMSE: 1128.59
-- R²: 0.868
-
-Random Forest significantly outperformed all other models by capturing nonlinear relationships between promotions, holidays, store characteristics, and sales.
-
----
-
-## Feature Importance
-
-Top sales drivers identified by Random Forest:
-
-1. Store
-2. DayOfWeek
-3. Promo
-4. Month
-5. StoreType
-6. Year
-7. Assortment
-
-Observation:
-
-Store-specific characteristics have a substantial impact on revenue generation.
-
----
-
-## Key Business Insights
-
-- Promotions increase average sales by approximately 39%.
-- Store Type B consistently generates the highest revenue.
-- Assortment B outperforms other assortment strategies.
-- December is the strongest sales month.
-- State holidays significantly boost sales.
-- Sales show a positive trend from 2013 to 2015.
-- Store-specific factors strongly influence revenue performance.
-
----
+The SQL validation and business analysis scripts can be executed after data ingestion.
 
 ## Business Recommendations
 
-### Promotion Strategy
+- Evaluate targeted promotions during low-demand periods.
+- Optimize inventory and staffing around seasonal sales patterns.
+- Investigate the characteristics of high-performing stores.
+- Assess assortment strategies through controlled business experiments.
+- Use sales forecasts to support operational planning.
 
-Deploy promotions strategically during low-demand periods to maximize revenue growth.
+## Limitations and Future Improvements
 
-### Holiday Planning
-
-Increase inventory and staffing during holiday periods, particularly in November and December.
-
-### Store Optimization
-
-Investigate high-performing Store Type B locations and apply successful practices to other stores.
-
-### Assortment Management
-
-Evaluate expanding Assortment B to additional stores.
-
-### Revenue Growth
-
-Use prediction outputs to support inventory planning, workforce allocation, and promotional decision-making.
-
----
-
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- XGBoost
-- Matplotlib
-- Seaborn
-
----
-
-## Future Improvements
-
-- Hyperparameter tuning
-- Time-series cross validation
-- Advanced prediction techniques
-- Deployment using FastAPI and Docker
-
----
+- Observational analysis cannot establish causal promotional effects.
+- Store ID dependence may limit generalization to unseen stores.
+- The chronological holdout is used for model comparison rather than independent final testing.
+- Rolling time-series cross-validation could improve evaluation robustness.
+- Historical lag features and rolling statistics could improve forecasting performance.
+- The 2015 historical dataset covers only January to July, limiting full-year comparisons.
 
 ## Author
 
 **Swarnali Mollick**
 
-Aspiring Data Scientist | Machine Learning Enthusiast | AI Research Student
+MSc AI and Data Engineering — Ca’ Foscari University of Venice
 
+[LinkedIn](https://www.linkedin.com/in/s-mollick/) | [GitHub](https://github.com/itsmeSwarnali) | [Portfolio](https://swarnalimollick.vercel.app)
