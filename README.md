@@ -23,7 +23,7 @@ This project analyzes over 1 million historical sales records across 1,115 Rossm
 | Visualization | Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn, XGBoost |
 | Business Intelligence | Power BI, DAX |
-| Development | Jupyter Notebook, Git, GitHub |
+| Development | VS Code, Git, GitHub |
 
 ## Dataset
 
